@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook · Computational Thinking, Files, Random and ASCII · OCR J277 2.1.1 + 2.2.3</title>
+<style>
+:root{--navy:#0A1B2E;--navy2:#163351;--gold:#C89B3C;--goldd:#8A6520;--goldl:#FDF1D9;--ink:#1A1D21;--muted:#555D68;--line:#E3E8EF;--green:#1F7A4D;--red:#B3261E;--blue:#2A5A8C}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F9;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--navy);color:#E8EDF3;padding:28px 20px 24px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header .eyebrow{color:#E3C783}
+header h1{font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.15;margin:8px 0 6px;color:#FFF}
+header p{margin:0;color:#C9D3DF}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--goldd)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.bar label{font-weight:700;color:#E3C783}
+.bar input{font-size:18px;padding:8px 12px;border-radius:8px;border:1px solid #2C4A6B;background:#FFF;min-width:260px}
+.btn{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--gold);color:#0A1B2E}
+.btn.ghost{background:transparent;color:#E8EDF3;border:1px solid #C89B3C}
+.btn.small{font-size:14px;padding:6px 12px}
+.btn.dark{background:var(--navy);color:#FFF}
+main{padding:24px 0 60px}
+.section{background:#FFF;border:1px solid var(--line);border-radius:14px;margin:0 0 22px;overflow:hidden}
+.section>.head{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.section h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:2px 0 0;color:var(--navy)}
+.section .body{padding:18px 22px 22px}
+.status{font-size:14px;font-weight:700;padding:4px 10px;border-radius:20px;background:#E6F4EC;color:var(--green);white-space:nowrap}
+.status.todo{background:var(--goldl);color:var(--goldd)}
+.locked .head{background:#F8F9FB}
+.lockbox{padding:18px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lockbox p{margin:0;flex-basis:100%;color:var(--muted)}
+.lockbox input{font-size:18px;padding:8px 12px;border:1px solid #C9D3DF;border-radius:8px;text-transform:uppercase;letter-spacing:.08em;min-width:220px}
+.msg{font-size:15px;font-weight:700;flex-basis:100%}
+.msg.err{color:var(--red)} .msg.ok{color:var(--green)}
+h3{font-size:19px;margin:22px 0 8px;color:var(--navy2)}
+h3:first-child{margin-top:0}
+.q{margin:0 0 14px}
+.q>label,.q>.lab{display:block;font-weight:600;margin-bottom:6px}
+.q .hint{font-weight:400;color:var(--muted);font-size:15px}
+textarea,input.a,select{width:100%;font:inherit;font-size:17px;padding:9px 12px;border:1px solid #C9D3DF;border-radius:8px;background:#FBFCFE}
+textarea{min-height:64px;resize:vertical}
+textarea.code,input.code{font-family:Menlo,Consolas,monospace;font-size:15.5px;background:#0F1F33;color:#E8EDF3;border-color:#0F1F33}
+textarea.code{min-height:160px}
+textarea:focus,input:focus,select:focus{outline:3px solid #E3C78380;border-color:var(--gold)}
+.filled{border-left:5px solid var(--green)!important}
+code,.mono{font-family:Menlo,Consolas,monospace;font-size:.92em}
+pre{font-family:Menlo,Consolas,monospace;font-size:15.5px;line-height:1.5;background:var(--navy);color:#E8EDF3;padding:14px 16px;border-radius:10px;overflow:auto;margin:0}
+.k{color:#E3C783}.s{color:#8EE0B4}.c{color:#8FA3B8}
+.card{background:var(--goldl);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+.card.blue{background:#E8F0FF}.card.red{background:#FCE8E6}.card.green{background:#E6F4EC}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+table.t{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16.5px}
+table.t th{background:var(--navy);color:#E3C783;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px}
+table.t td{border-top:1px solid var(--line);padding:7px 10px;vertical-align:middle}
+table.t td input.a{padding:6px 8px;font-size:16px}
+.tree{text-align:center;margin:6px 0 14px}
+.tree .top{display:inline-block;background:var(--navy);color:#FFF;font-weight:700;padding:8px 26px;border-radius:8px}
+.tree .branch{height:16px;border:2px solid var(--navy);border-bottom:0;margin:10px 12% 0}
+.tree .kids{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
+.tree .kids input.a{font-weight:700;text-align:center;background:#EEF2F7}
+.tree .kids textarea{margin-top:8px;min-height:110px;font-size:15.5px}
+.copyrow{display:flex;justify-content:flex-end;margin:0 0 6px}
+.done-note{color:var(--muted);font-size:15px;margin-top:8px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:10px 0 40px}
+@media (max-width:760px){.grid2,.grid3,.grid4,.tree .kids{grid-template-columns:1fr}}
+@media print{header .bar,.lockbox,.copyrow,.btn{display:none!important}body{background:#FFF}.section{break-inside:avoid-page;border-color:#999}textarea{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Year 11 · OCR J277 2.1.1 + 2.2.3 · Workbook</div>
+  <h1>Computational Thinking, Files, Random and ASCII</h1>
+  <p>Work through the sections in order. Each section unlocks with a code from the board, once every box in the section before it is filled in. Your answers save in this browser automatically.</p>
+  <div class="bar">
+   <label for="studentName">Your name</label>
+   <input id="studentName" data-id="name" placeholder="First name and surname" autocomplete="name">
+   <button class="btn" id="exportBtn">Download for Teams (Word)</button>
+   <button class="btn ghost" id="printBtn">Print</button>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="section open" data-sec="1">
+ <div class="head"><div><div class="eyebrow">Section 1 · Do Now · on your own · 6 minutes</div><h2>Five questions</h2></div><span class="status todo" data-status="1">In progress</span></div>
+ <div class="body">
+  <div class="q"><label>1. Which translator produces an executable file? <span class="hint">(2.5)</span></label><input class="a" data-id="s1_q1"></div>
+  <div class="q"><label>2. Name two tools an IDE provides. <span class="hint">(2.5)</span></label><input class="a" data-id="s1_q2"></div>
+  <div class="q"><label>3. What does <code>int.Parse("7") + 3</code> give? <span class="hint">(2.2 casting)</span></label><input class="a" data-id="s1_q3"></div>
+  <div class="q"><label>4. Which loop do you use when you don't know how many times it will repeat? <span class="hint">(2.2 iteration)</span></label><input class="a" data-id="s1_q4"></div>
+  <div class="q"><label>5. What does each box in a structure diagram show? <span class="hint">(2.1 structure diagrams)</span></label><input class="a" data-id="s1_q5"></div>
+  <div class="q"><label>So what? After the answers go up: correct any you got wrong in a few words.</label><textarea data-id="s1_sowhat" rows="2"></textarea></div>
+ </div>
+</div>
+
+<div class="section locked" data-sec="2"><div class="head"><div><div class="eyebrow">Section 2 · locked</div><h2>Computational thinking</h2></div><span class="status todo">Locked</span></div><div class="lockbox"><p>Finish Section 1, then type the code from the board.</p><input class="codein" aria-label="Unlock code for section 2" placeholder="Code" autocomplete="off" spellcheck="false"><button class="btn dark unlock">Unlock</button><div class="msg" role="status"></div></div></div>
+
+<div class="section locked" data-sec="3"><div class="head"><div><div class="eyebrow">Section 3 · locked</div><h2>Check: which principle?</h2></div><span class="status todo">Locked</span></div><div class="lockbox"><p>Finish Section 2, then type the code from the board.</p><input class="codein" aria-label="Unlock code for section 3" placeholder="Code" autocomplete="off" spellcheck="false"><button class="btn dark unlock">Unlock</button><div class="msg" role="status"></div></div></div>
+
+<div class="section locked" data-sec="4"><div class="head"><div><div class="eyebrow">Section 4 · locked</div><h2>ASCII and random numbers</h2></div><span class="status todo">Locked</span></div><div class="lockbox"><p>Finish Section 3, then type the code from the board.</p><input class="codein" aria-label="Unlock code for section 4" placeholder="Code" autocomplete="off" spellcheck="false"><button class="btn dark unlock">Unlock</button><div class="msg" role="status"></div></div></div>
+
+<div class="section locked" data-sec="5"><div class="head"><div><div class="eyebrow">Section 5 · locked</div><h2>File handling</h2></div><span class="status todo">Locked</span></div><div class="lockbox"><p>Finish Section 4, then type the code from the board.</p><input class="codein" aria-label="Unlock code for section 5" placeholder="Code" autocomplete="off" spellcheck="false"><button class="btn dark unlock">Unlock</button><div class="msg" role="status"></div></div></div>
+
+<div class="section locked" data-sec="6"><div class="head"><div><div class="eyebrow">Section 6 · locked</div><h2>Practical: build Agent Cipher in OnlineGDB</h2></div><span class="status todo">Locked</span></div><div class="lockbox"><p>Finish Section 5, then type the code from the board.</p><input class="codein" aria-label="Unlock code for section 6" placeholder="Code" autocomplete="off" spellcheck="false"><button class="btn dark unlock">Unlock</button><div class="msg" role="status"></div></div></div>
+
+<div class="section locked" data-sec="7"><div class="head"><div><div class="eyebrow">Section 7 · locked</div><h2>Exit ticket · answer in OCR ERL</h2></div><span class="status todo">Locked</span></div><div class="lockbox"><p>Finish Section 6, then type the code from the board.</p><input class="codein" aria-label="Unlock code for section 7" placeholder="Code" autocomplete="off" spellcheck="false"><button class="btn dark unlock">Unlock</button><div class="msg" role="status"></div></div></div>
+
+</main>
+<footer>Eltham College · Computer Science · OCR J277 2.1.1 + 2.2.3</footer>
+
+<script>
+var SECTIONS = [{"n":2,"iter":150000,"salt":"0r8ZgNk/rxIfRouQAzCgzg==","iv":"QfKyXBlrSBZCNbix","ct":"pIUuT0rjnXzXKne1dRgfQkUtSsiP9vGuPcuu/2gSGs7zaImrnGKxnkgzWS3biA0UF0EkbJgTKzvYBVvvVI0ijP3KbjYGNERegEQCfagAsKYMHOQBQdhY4vbZ7voIuRes+hIIpq2i3fQtu2WrEW7u7EfnvsntB98yu55Jbu1yeMkk5ls9SaDUcZqDUkovquIw9lpv0Q9dalwY6mQ7scXL55uvxJ1JvKRUOZzI5/HBj2v3fwMLHWCqvnIoL+MXMzLmeVj3J6+q0WDNIPrFAMfNvTPeEfRuJtkxWVqF1Xi3DqTiPTj2pgPj3MpJXRc5B9WznUBuQvBAHNvKfp5DSc1Q+61szxIVFrnhO3UEpLINFDgr9bfSeIc5t5kWMJwBmIrxt1PdLO8flcbzNDtoWqd4EEaPhmF42q33Ln84vPKQIyn3cVOyMLBbkJ+zZ+f/JHbkZWlCU6J1edO9HyInmrp+o0beknxBhIQ6GxKWTSDH7h5uyI6JoF+leOgghsy8fV+SeE2Rx+tCyTiKOMK0A1xyOYcMdKB2V4iw2eyEUL2w/Y+Ydu6Z4Oi+Fo8He4WjxcLQ6v3eUCBA5wvgTReMs5RISuBHxI1jEjwBvGrInMKY7kO7b1miJRYnQ/78QAMw0T9C90YiTKueEvvDHVBlFs0gWrx+jyd4R5I8oHnNN51eyblRAFt+qBbdiaNK20ICL8rxxRIGzBLrX6A8pEH++dYNiEgCOgPHfTDUgQ+SCoFE8asmLVRGDBdnAlwUKlh9tIn+HzFSYmHRta7A4557B28/XP4QFV1XX1CpKL8bEUGYHUpHKazduXLHchzRcU/uU/pGNKRsdLnlgfe1lWkHTETNYTB7rI1A69C5utPIhAPddv3PRkubg72lQ85Dx/YQXctN1lJCwyF5v3cpo7+v7/X2AxMRjgND6Z/8SjrqWF50YHtecOk/HCPDBlqSprUURq6SIgSm5Pf5ObJIz7fd6D+NM3i2wFNJ2p+3FCKZ/f+HNDhljZhJjuZAb0LGgB6Rbsf78OrEHlS3dj97INgw+nSOoEEV/s//pRQhaabFGLTSaAxlwRScMvw3YFyo/FX2mqW/wv1ABjpV8eP1HfUvDEglHhp92jv0VLvxyfvDn+pzuyatBKOHKUxXqA5a8qJJ0TaNUCOPw4+YTuyV1sbOnbq3twTb9rTijb9iImypSH15NRPbCUru2bVeM0vSHdN7AWT+xAxK5jXlsOuu8E2rh6ineNqADiTIsxrlSDiR4Yq7z8Zi/npj9aZ/qxrLjeyFMZrVSJEsmlyyq570uWYvHgn8R26UhleiXBVzEBLXtaxR7Cwmj1nHmQKgTjKnIjaNubpZ/FNhV3UTX02Y1QuqnfYb8NwUfMDAQApOnI6FJbl0pEBj1GSVbcoNkhRFW6a+TJC7AlHvkKdKejLw993/zVdiMoRWiZEy3fDvI/VtYws4ZRzRn+XasL9+3XQGa/30TusyfQ81reiiJVB5a12etcBZCHvd+eCfx4GtbyNWBXeWIUT99/Nvit+QXBvOISjvrcLVIzXG1Xccz1HMhtH1f9qgzt1sMowl7LXnunmmoYmFCA2ZgdQFF4q3L7AaAa+QRxgTRfui0VBeUTAV0rz3v754l0kOdCiYCR8yxd8="},{"n":3,"iter":150000,"salt":"9WLO5BOr2vEkFz3yfmEamA==","iv":"ZDwYnTDpHXDzU5LO","ct":"L1EXTCdVKArSSiSN8Eiu0OH012a2F/ZL3DgixzV9xNT5J8gA/zEZ1wvUCD6Zgv/6l5zXVbFh7/AL62zVh6Wneh+rpepxsMxoWhtG3raX9FketQQc0KQsShgPmpba2vAyKkX0wNSam+PDoHEMRwmVY7v6HDd4PRsQDhPRWLoGrvfL24O+v0lCZbO0eqyVa/+H1BldrGzPHNOlzRc1UIQKoIvfgx3GC5ffBqwe7UlYh++IdyjZiTGndvu/WDpHPnN0cae37EkEv2BTFX+Tzdqckjl4xota6jWiy1sqfujUirPUsuYtwCGwbRCzqv3WIxfvVfbHZkfjtFNnJnC+qBkwU4vC3o/8EHIUzMGAY/X23QSIs8nsYi1R7O+Jl9M7xnmORitA9Msup9vQbI2IwzqNJzSaqO0z2n8usOCjfjvnrhjSAQNXrWZW77cJYoBPXFMyHe93htd9NH0ePJzmjQ58hKiDg28c7BCFEKwgYcIDhdwffraeQ9Vbm3aP65TPc9uTbIlKY4eJszsxIScnV/plvzqw2yxNNxw1ppxke/XVwSqwEJ+2Ns4X3Uo9gI0HexV+5nmGUXpjSzmg5GiW2I/wsyNLLoEeFeQ41KolzGu53ZV6he4xdWTYy2Chd1SBsVrU/hLP/mDeIdoqNIbWVr/4KuHfcxR3WVWgBCcUHC76o8BCR3NkAUjHzr9ZkhNlZoWz+mrMhPX5YZ9HHxjcydUHEAq7/BSDSzA56sslY74AJf+oEY4kRuK8A1bF5hSYTuIboNLEVEFZLgCqaVVMd+Ci5Lx6Uuf9KgglPTfu4UloVrCaaHyzUcVdk+ZGr40cf8qJzogftAc2jWkmz/GKckAVI0o814JmjlTSa5FDZ7oh/xiKjfk="},{"n":4,"iter":150000,"salt":"jRB5lYm9l/3Yhjc0cX/sPQ==","iv":"CxhZbXCfFtunVT8Q","ct":"sICUh0g7h0Nh8AjjfDnzV7KX3EKD5ySuB+SCy6U+XxiEDhbJgvPhs06cIYOItspOilF+I3s5kzF7n4vF/erlHeVQn7U+KCpOXlyfralzV9LteCgwQ40VtOaDn95g4A8d8si9TDZuEM3S/TY/Qljpeut0rUfJ9HwxeyPcTUomMSDQfPud6Zz8lo+eVj6eW2PiKwB/Td0URHiPFpviQWZOsYmlILs5reODmN/OOEUvPO4UYHk3zm9+bp8yBb4QKq1yqaJQMywMj31Clg+D96QwWe/muQhXqfo4MrLjP3ZlHlBUUU7y2D+dw7TkFPzduVInrs1RLW/HHsHmq4tz6/pWdcQQPkoogjkSoSdAOQRrtr9Figdf/hE0tjvAFCE21JvDJhDhpv4hsdD/YzxavkmN1508lOMHS6IJw97bYUntNzKI5KbkeK++V4O68Og7yTa/Eu2vTBpexz00MmPmp14OBlc5a2CZhMPsB2wxf2IsdyjK5wddyoAmN7Un2QrZ0DEeO+wgFGG5qVuTXQ/D02WxJAAu6dL54gILV/lYaNLHq6PQXL9CDJwgMWIyjraV6tq6q/36q53Fx8irmKMM0a9pni0ibpDlMTbTtwrQAeZ4Nk6BhIekHytcboEQsEvD2lSjMq8M30oJiBg/m5w1H/KgfXklzC6S3AL+rsE2zrF1FSstpYwAYaydQ1G1vD+r5G9dH9ZTJ52O5EMj+RxmXz8aoA+ciQFXG+xLSkCaqmKndYiKFuA2PPGlvd6F6gu1whfLjo338E8mLZ14A4OXqd2fzhLdMbjKFQhxCaqYrfLF4X7dqYGd+PAbFYLY8Qi8OlvkVVw2QLPgxsVZ7C356LZcWukR/Q0odnuD1FW33H7vO18qK2TOVWe5ymyQ1+HCeIpWFS4K8gnnG4H57tOyhFw3OjWNxb3vRcAvlzeDjd9fpbNwqsfuvcIsO9VRrylFYBvfNCTeskxy8Aseui1RBxBGgcwsVe6ZDrvFB3G20XTh/IjCzeYDUX7tu7zKX09J/h+rwz9CGxVN25HHZoRxl2DVANX0/n2Utxu05b7X+eq+UN9uX/y4xcfC6ZoVIzUJ/feACgiP0CeuLyA4+fM9FsNZrRNv0WiMwgk3bDw3Ba5qpoyIO0c14klTrgAXCb+eObDZiv4SE/dFax93K2A6qo6xEtpOtbBwpIRu53MNEXsNfGUMecFo9xviE/nT857VGIKMsyldwGhDDWOC2q5nVVOwiD4uGg=="},{"n":5,"iter":150000,"salt":"Xnj/5ltsmRY1tm4KX/2sHQ==","iv":"jKTP948Uy9hLgJ5B","ct":"+AZFXF8E96mmqFNn4aXMXK0Ok5ynnDW7W+PiERGP05z9w6GiuLiocCYSffsPat4CJ3blJeh2rBc1qGngpv1SOhs9SL4678Z6w7mgp81UjxwSrkZBde96UrU9xU0V9iTNiL1us6PtGN7VnK7a5Q38Ww0niNL4lW+Bww9TM4YH+8j4ME8U4CQhQ2UO3qYV1Nf3ZoQSq+2OyjhXKxiSAA9/tvD1sm+ZLPPSdW17o8msKvA3iSqq/RhG/1gdx3N4l+2u71FlHfA/o23F8iTTRph6OR4GgG1dqDObzYb+QL+ALm3cz3LyHSqLLwT3amslyNhALbqGiV/chR26EZebKEaozjsrdqKqoFqAjyOp4orljyRfMR8Z0nAXgt5JjuYc00CTfrR/3HojUzkQqkBGccxfWSRRxSSkbvOGRctamvwK3EcMetJO4qYeYKxhQek7/3UUv6oJn0rYHCTRliN+e2QQcJDxltXs9064zH0ghwAIwENephTFTMy7Lo6tZt9Nin8U1skAUrFmQ75gsUPF0ns67os7gAPmOQJlyCLopCUJVyGrvZhdg2D9PqbQ8Wef3HLE8q+JPkRNky4iMxfHmXUiN6d2gJnmVviwqFwcwCLtH6W1+YYeGHU/MjPAdc9+A4v81RpEfyF2HdzaActldNPdoRLByWOSBap7xz+kaOora0umvhOCoLXLni/KHkFDSImXPCt2MSzQrXiIxoCMCjlQP0sOVmxKhMOZajXEkJ98P8Y24d/kv77ewPq9zEzz4Z4f86FqcBss2das5Huek1hGefAfMOgx0RPNq29PNfGswpaMF2e9QcLetifgofu2Sf2ymKPjWa3TY4dRS7/Lc6DOeIfSxDp+gNxqo/Eu9IHyXXA3urnKzTMuzifI9ygZC4N3s7XRK3HP9o7bYZwXTWshkNtbspXnMwqbxHalE9eIckD0rDWchmqA9VvSeleZldZ44s9YEeM8yrZ2sIzdx10ZFTGkUYNqrlUlvDx8x7wMzpY3ap8wkTlShvyedfu0u25EJD1EOF8gAoNHPxAyGvaT8eWRzTXyDeO33O5hyvLFe7ttmGwXLGTA3tkBgySg/JIcKRo3Ap2ScxFLQI3zmI6Af3gySGnjhTgAZ8eYtkr5ktSnkumc0A8Xu5N29df0mr5ObjJVGBFBUEjWZuP+HfSJZpXTy14DU4fXgPFzQrYUU4dlTqIIyCdD+xKAufiW9Qr+DOgyRjq1YTFrkeG0occBDY82/lAkUGfUc2LaBscdL0iY1dsD0B9cnH3oKI4ecpADMbB3DggRwO6fhtJ0U+0Z3KD47U6tsj7jw+vAOuTq0890sxgcgQz/SbJzYoykLfQ/TzhOf8XDBf/9m7jJTEqOjs0dEqEhW5eOfpfn3j9MX5RH7QjLffP9fVz1/FjWBSht82hrQFq83BJE1ZXkIrfm3Bsy1+fO02rz61c2hidVH6o14qOKL4wWTinZqjWLVbgR8KoUdx0fFNkAIFCLw0Pbxj0nZGabVFzuJvRkOTGit1Ie50ep/EmHbwjG/v6ouOqKkpzGU/HAqAvrHnL4cwB6KsSd2sVOWa0tE76rAvwvBltr2tYMZN8n9Bvh8zXjkir1SKGQVXGXeoCjswqDpCIlTouG1hVrDgN+pNCrpRaMR4oUSG93H+u0x2ly7vvwNd4L9prua6o/xSSaMd5qgp9wXq4XtOLXHXLVyYXKq6mDKNuSr4ATyv7XYQ7nIMrriWDcaiOOVt1AMuxir7Mty0/sJJk0tWbODmIhNcAGUJg4SLiMqXyljMaH5OmZSS5m2W8q0Q=="},{"n":6,"iter":150000,"salt":"1YUfPV2qaohO+oUwrAEtBA==","iv":"wpFAlUQPVr0pqP84","ct":"CuHob0jtIgXCM9hDfPHH1zqWHyxQv5Fny37jY+z32cGrG8smOLP2GA8x4xMM/abOiL0JCzMapEZoztV0nKosXJHbOgy4y+B4xu3WhTRAJLY7IOVr1eqd51127WSL6HQMjB6saO6tEm15/W7Z0QSbP69CZeq7Bc4ZZItZd/l871z7avbeV54qXHDo89ZhWRoSR2ajjc7nzT/tDQSdSQ1Knec9r0QkI4pcet1oc789Gpb/BYBOwNAn/RloN6MByeRUy1vrfUdNWFEppDLiHsOjxusNh34m+yctvrqY5XTPgpA1yH6LeUc4GDCdPqLZXANIUjFEqzdiu8OFBqc2rHp8zVNwrV1LZxLzGZCUeIulrBD4CyB9xBq3sKtpqmcyeNNXRhPE/PNao617aSHzZwZ9KP141Ysf3dSxx1VaXqRhMjNYBWukM1aYfARw2idQq+Ua7Og0Jvu+4QRSp7MmtGvv+32/s0qXI6tsciC2YzpYcEOue3c6dTmQfTF8jRYbr2j+HL8EtI8JSg5p3d/3m30BEHaekw3xDla4EuHVsiE+tVt9ZtmUyxAwjfkRjPsPnj8ZY7qFMZTmY1TpRRFqxbCvn6WJG7q7gzDn6sPYU+SXQ1x72t0UQWCuTTL7Fn/MAnssS+KWcGvOx2PXLZDb+tj43+dFqBDcbTG1GZ34aMrHsG4g7r/rFueG5s4dkYBQvJ0QKHDfM8iVIgHxaDckdFnTnCBHHOP2PF3B4y5vJQ9qA+H/qvnq7WzKMqi/CPZAY54vTQTfyWgOWNy6Je8lowgSyLRyG/XeNnkXKnbUdE8QgQuTIGUJiZQMALkr1eFglYAA7AZa9j0EUltCz95q6e+DONGVKPRuCD053cBOeRXpQNfwdaG5Hf7O2vFCQpFMLdguYQs9War7i+l+ZAxraP0ykqOahZ3Bjs+KM/cg/59x6QA2Rae/qbfgG7tv/EAXI53jpaI9CP7q4qyx81xDOXKUm9Z1HcaQTbLzzTEoOR63pqhIBh+FKcghd2hW3lsAyuX5ZWab0tKAdEwIvd+QB+n5NL4kqShmXcRoMAPv+1UCMVeErKolInVu3nrkCbmYujXCxfmyEwQE5naDKn88Q6ZUPmUJM6M/9/hxb+RVc+iQFEtBmyRHplB8r2J3pKyM0mgB6K5/G4FjwOxmx1ckmVTpMOregWsrxVaWp4nnR1jrIVL99/VJZgkMLl20PwqH6w0Q6oB2imb7rVd3cL9sUGTCgv2UO5GpyD5qG+5cv1l6b7pFwHyylNljB4t8YJNLMhGX/sQmktyGxVgU5iVma80N1DAvCL56Qmm/JSChcjbzmY9FeTzscGQjVQfFDY7+r7WHHN3987jwyu4pU8PsbzmTpZN66f6LYLAGmQgtT07TNJsgnKHdBZ5OKRrTcSgwU23J2i+G6lhvnaUBYkpBQhS7aQcISrzgW3TrskGZDwHMnordI8p2d74Uuy3CcydES/zBgZpyx77QOImh1Y0YMM/yDk+CUmkuRW56h5kWFZP0ybENoeCx7hYT+Qt81tqjvIYzbUiC+2gpTaiwR1Bw88XiM/L3oMNQ7Tk4TQySDak0PFVvdOlRCeIShJ2X7xmcLdQm8mWBuC2Frec33KqycLCS8J38yTyY2A8tAIGZz7nHNC9B1TGzT1qbr8Q0SAQ7FtFC6zvgklYVarmu08OKTlfl1pFYezJqRiJydBAwcpPP7Q287LjYIU1i944MVzlVDz8y+AigzVGz+n01TxldcPakg8FKvQYIb7vnWvWi05eOwkasnfT+EEbvqEEQgPd9fpNDfUXmJ2dCE6XER/z1LHhKCM6999lL9zMLbm1IZml+m5ey4CaFUWZ9BWYZwBxAiCAAZNCj47N4/Pt3rQGNgDjXezjFqxvM9SIfu3Tr6yN7T9gwvGOFuo42QlJZpIyZixmjeitGWhu/pFoPjA=="},{"n":7,"iter":150000,"salt":"POB1CfVXnKQxtEet52FAVA==","iv":"wfWqmQOjJmDW3jiE","ct":"kuAL0EZSQtUs0uIPWo1fLnPuagxOcrvPvDv9um278x9Rp9GNMC7DqHxiSxRJa0WD4Gxc39KEhU397DI3U/gp6+a1IiDb/xINmFXOTzieZwDEknwpTXfo1tBhHPvdQYNgszdGxhAqqn+xq9ne/+gqJl7CLYGPNg+sYl+B0z7EogE4iQz9qLKTtQm05zQHfixDI55DkBHJOn/kvQq/OaZfhMg8GX2nV6dQpuqmQogSqKdTp0AXEmpLb1y5ejs3lUpxV5oZQZMXikGeVkeP9jYW5XnnUu96/a7/3FTi6fOhaFdn48MUf95NtjMqNAX19+5/XShTGFbsvCFUYKl4jd8alJwlGIAWmjr9pOw4jYxHIOGKpbx4HsfTVxxMiA16urTORklz5TZcODp3YKZFVSbe03bx3MMQyZOBVzZDFeXj/DcPHDPeSV0H61NV/2QbM/Z57eKWaJEFgamunLXMj6Do8vr6hbdR4HVpSiWRQj86SezjvUhgI6ThVvrd5rw6ZBccp6DBuGE7SqXnB9xKYS6257Nika+Ijxxk9HLFdH72Q5GVisFX9XccVMl6ARzEawzq6Ed2hawA0RUGGwX+lTUzqqR9eEaGWhHSSiJljeNUl+pC5BN3hKqeQ0bJxd6TUsYoAi4eg7F4jCpwDbInI4FZw78YWFuXxfqhhk0xmXA85TsbK0xBM39y8x5bKN6d1kbPJwP1IKE5p6njbum+h1rA4jVPglisoa/PZZiMdn7uI7nLB+WYqsL4N3tc09xVB9pXvfHn+1fA/bJLOs88f/t7kpoq0jRziEZAkaTi00hLFKAohJUj98WdkNP118GgpB1hsOpE6Q=="}];
+(function(){
+"use strict";
+var STORE = "ct223_workbook_v1";
+var state = {answers:{}, codes:{}};
+try { var raw = localStorage.getItem(STORE); if (raw) { var p = JSON.parse(raw); state.answers = p.answers || {}; state.codes = p.codes || {}; } } catch(e) {}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e) {} }
+
+function fields(root){ return Array.prototype.slice.call(root.querySelectorAll("[data-id]")); }
+function markFilled(el){ el.classList.toggle("filled", (el.value || "").trim() !== ""); }
+function bind(root){
+  fields(root).forEach(function(el){
+    var id = el.getAttribute("data-id");
+    if (state.answers[id] != null) el.value = state.answers[id];
+    markFilled(el);
+    var h = function(){ state.answers[id] = el.value; markFilled(el); save(); refreshStatus(); };
+    el.addEventListener("input", h); el.addEventListener("change", h);
+  });
+  Array.prototype.slice.call(root.querySelectorAll("textarea.code")).forEach(function(t){
+    t.addEventListener("keydown", function(e){
+      if (e.key === "Tab") { e.preventDefault(); var s = t.selectionStart, en = t.selectionEnd; t.value = t.value.slice(0,s) + "    " + t.value.slice(en); t.selectionStart = t.selectionEnd = s + 4; t.dispatchEvent(new Event("input")); }
+    });
+  });
+  Array.prototype.slice.call(root.querySelectorAll("[data-copy]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var txt = document.getElementById(b.getAttribute("data-copy")).innerText;
+      var done = function(){ var o = b.textContent; b.textContent = "Copied ✓"; setTimeout(function(){ b.textContent = o; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
+      else { fallbackCopy(txt); done(); }
+    });
+  });
+}
+function fallbackCopy(txt){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e) {} document.body.removeChild(ta); }
+
+function sectionEl(n){ return document.querySelector('.section[data-sec="' + n + '"]'); }
+function isComplete(n){
+  var s = sectionEl(n); if (!s || !s.classList.contains("open")) return false;
+  return fields(s).every(function(el){ return el.hasAttribute("data-optional") || (el.value || "").trim() !== ""; });
+}
+function refreshStatus(){
+  Array.prototype.slice.call(document.querySelectorAll(".section.open")).forEach(function(s){
+    var n = s.getAttribute("data-sec"), st = s.querySelector('[data-status="' + n + '"]');
+    if (!st) return;
+    var ok = isComplete(n);
+    st.textContent = ok ? "Complete ✓" : "In progress";
+    st.classList.toggle("todo", !ok);
+  });
+}
+
+function norm(c){ return (c || "").toUpperCase().replace(/[\s\-]/g, ""); }
+function b64(s){ var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+async function decrypt(sec, code){
+  var enc = new TextEncoder();
+  var base = await crypto.subtle.importKey("raw", enc.encode(norm(code)), "PBKDF2", false, ["deriveKey"]);
+  var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(sec.salt), iterations:sec.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  var plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(sec.iv)}, key, b64(sec.ct));
+  var ds = new DecompressionStream("deflate-raw");
+  var stream = new Blob([plain]).stream().pipeThrough(ds);
+  return await new Response(stream).text();
+}
+function openSection(s, html){
+  s.classList.remove("locked"); s.classList.add("open");
+  var lb = s.querySelector(".lockbox"); if (lb) lb.remove();
+  var eb = s.querySelector(".eyebrow"); if (eb) eb.textContent = "Section " + s.getAttribute("data-sec");
+  var st = s.querySelector(".status"); if (st) { st.className = "status todo"; st.setAttribute("data-status", s.getAttribute("data-sec")); st.textContent = "In progress"; }
+  var holder = document.createElement("div"); holder.innerHTML = html;
+  while (holder.firstChild) s.appendChild(holder.firstChild);
+  bind(s); refreshStatus();
+}
+
+function buildLocked(){
+  SECTIONS.forEach(function(sec){
+    var s = sectionEl(sec.n);
+    var input = s.querySelector("input.codein"), btn = s.querySelector("button.unlock"), msg = s.querySelector(".msg");
+    var attempt = async function(){
+      msg.className = "msg"; msg.textContent = "";
+      if (!isComplete(sec.n - 1)) { msg.className = "msg err"; msg.textContent = "Fill in every box in Section " + (sec.n - 1) + " first."; return; }
+      if (!norm(input.value)) { msg.className = "msg err"; msg.textContent = "Type the code from the board."; return; }
+      btn.disabled = true; msg.textContent = "Checking…";
+      try {
+        var html = await decrypt(sec, input.value);
+        state.codes[sec.n] = norm(input.value); save();
+        openSection(s, html);
+      } catch(e) { msg.className = "msg err"; msg.textContent = "That code isn't right. Check the board and try again."; btn.disabled = false; }
+    };
+    btn.addEventListener("click", attempt);
+    input.addEventListener("keydown", function(e){ if (e.key === "Enter") attempt(); });
+  });
+}
+
+async function restore(){
+  for (var i = 0; i < SECTIONS.length; i++) {
+    var sec = SECTIONS[i], c = state.codes[sec.n];
+    if (!c) break;
+    try { openSection(sectionEl(sec.n), await decrypt(sec, c)); } catch(e) { delete state.codes[sec.n]; save(); break; }
+  }
+}
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function questionText(el){
+  if (el.getAttribute("data-label")) return el.getAttribute("data-label");
+  var q = el.closest(".q");
+  if (q) { var l = q.querySelector("label,.lab"); if (l) return l.innerText.trim(); }
+  var tr = el.closest("tr");
+  if (tr) {
+    var table = tr.closest("table"), ths = table ? table.querySelectorAll("th") : [], td = el.closest("td"), idx = Array.prototype.indexOf.call(tr.children, td);
+    var rowLab = tr.children[0] ? tr.children[0].innerText.trim() : "";
+    var colLab = ths[idx] ? ths[idx].textContent.trim() : "";
+    return (rowLab + (colLab ? " · " + colLab : "")).trim();
+  }
+  return el.getAttribute("placeholder") || el.getAttribute("data-id");
+}
+function exportDoc(){
+  var name = (document.getElementById("studentName").value || "").trim() || "Student";
+  var h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Workbook</title>' +
+    '<style>body{font-family:Arial;font-size:11pt}h1{font-family:Georgia;color:#0A1B2E;font-size:18pt}h2{font-family:Georgia;color:#0A1B2E;font-size:14pt;border-bottom:2px solid #C89B3C;margin-top:18pt}p.q{font-weight:bold;margin:8pt 0 2pt}p.a{margin:0 0 4pt;padding:4pt 6pt;background:#F4F6F9}pre{font-family:Consolas;font-size:9.5pt;background:#F4F6F9;padding:4pt 6pt;margin:0 0 4pt}</style></head><body>';
+  h += "<h1>Computational Thinking, Files, Random and ASCII</h1><p><b>Name:</b> " + esc(name) + " &nbsp; <b>Date:</b> " + new Date().toLocaleDateString("en-GB") + "</p>";
+  Array.prototype.slice.call(document.querySelectorAll(".section.open")).forEach(function(s){
+    h += "<h2>" + esc(s.querySelector(".eyebrow").textContent + " · " + s.querySelector("h2").textContent) + "</h2>";
+    fields(s).forEach(function(el){
+      var v = (el.value || "").trim();
+      h += '<p class="q">' + esc(questionText(el)) + "</p>";
+      if (el.classList.contains("code")) h += "<pre>" + esc(v || "(blank)") + "</pre>";
+      else h += '<p class="a">' + (esc(v || "(blank)").replace(/\n/g, "<br>")) + "</p>";
+    });
+  });
+  h += "</body></html>";
+  var blob = new Blob(["﻿", h], {type:"application/msword"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name.replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-") + "-files-random-ascii-workbook.doc";
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+bind(document.querySelector("header"));
+bind(sectionEl(1));
+buildLocked();
+refreshStatus();
+restore();
+document.getElementById("exportBtn").addEventListener("click", exportDoc);
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
